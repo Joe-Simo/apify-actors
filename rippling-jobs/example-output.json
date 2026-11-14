@@ -1,0 +1,70 @@
+[
+  {
+    "input": "https://ats.rippling.com/rippling/jobs",
+    "status": "ok",
+    "jobId": "84d388b6-7656-434c-8862-0312eb6b97ac",
+    "title": "Business Operations Manager",
+    "url": "https://ats.rippling.com/rippling/jobs/84d388b6-7656-434c-8862-0312eb6b97ac",
+    "boardSlug": "rippling",
+    "boardUrl": "https://ats.rippling.com/rippling/jobs",
+    "companyName": "Rippling",
+    "department": "Bizops",
+    "location": "San Francisco, CA; New York, NY",
+    "locations": [
+      {
+        "name": "San Francisco, CA",
+        "city": "San Francisco",
+        "state": "California",
+        "stateCode": "CA",
+        "country": "United States",
+        "countryCode": "US",
+        "workplaceType": "ON_SITE"
+      },
+      {
+        "name": "New York, NY",
+        "city": "New York",
+        "state": "New York",
+        "stateCode": "NY",
+        "country": "United States",
+        "countryCode": "US",
+        "workplaceType": "ON_SITE"
+      }
+    ],
+    "workplaceTypes": [
+      "ON_SITE"
+    ],
+    "isRemote": false,
+    "language": "en-US",
+    "companyCareersUrl": "http://www.rippling.com/careers/open-roles",
+    "companyLogoUrl": null,
+    "baseDepartment": "Bizops",
+    "departmentTree": [
+      "Bizops"
+    ],
+    "employmentType": "Salaried, full-time",
+    "employmentTypeCode": "SALARIED_FT",
+    "postedAt": "2026-04-01T00:37:26.093Z",
+    "daysSincePosted": 227,
+    "salaryMin": 185000,
+    "salaryMax": 240000,
+    "salaryCurrency": "USD",
+    "salaryPeriod": "year",
+    "salarySource": "pay_range",
+    "payRanges": [
+      {
+        "label": "US",
+        "currency": "USD",
+        "frequency": "YEAR",
+        "min": 185000,
+        "max": 240000,
+        "isRemote": false
+      }
+    ],
+    "description": "About the Role\nBusiness Operations is Rippling\u2019s strike team for high-stakes, mission-critical challenges. We are the architects behind product development, go-to-market strategies, and scale operations across the entire company. Operating as the connective tissue for our compound startup, this small, elite unit brings structure to massive ambiguity and executes with relentless precision.\n\nWe need...",
+    "workLocationLabels": [
+      "San Francisco, CA",
+      "New York, NY"
+    ],
+    "scrapedAt": "2026-11-14T03:40:38.518Z"
+  }
+]
