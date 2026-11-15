@@ -1,6 +1,6 @@
 # Apify Actors by joesimo
 
-Docs, example inputs and real outputs for 39 data Actors on the Apify Store. Each folder has what the Actor does, a copy-paste input, a real output row from a test run, and the Store link. Every Actor runs a small demo when called with an empty input `{}`. Pricing is pay per result on Apify.
+Docs, example inputs and real outputs for 41 data Actors on the Apify Store. Each folder has what the Actor does, a copy-paste input, a real output row from a test run, and the Store link. Every Actor runs a small demo when called with an empty input `{}`. Pricing is pay per result on Apify.
 
 ## Featured
 
@@ -48,8 +48,10 @@ Docs, example inputs and real outputs for 39 data Actors on the Apify Store. Eac
 | [Bulk URL Status & Redirect Checker](redirect-checker/) | Status code, every redirect hop, final URL and a verdict for each URL in a list. Paste an old-to-new redirect map to validate a site migration; flags chains, 302s, loops, https downgrades and mismatches. No login. | https://apify.com/joesimo/redirect-checker |
 | [Image to Text OCR](image-ocr/) | Text from images in bulk with Tesseract OCR: full text, every line with confidence and position, word counts, 7 languages. PNG, JPG, WebP, GIF, BMP, TIFF. No login, no API key. | https://apify.com/joesimo/image-ocr |
 | [Rippling Jobs Scraper: Any Rippling ATS Job Board](rippling-jobs/) | Jobs from any Rippling Recruiting board (ats.rippling.com/company/jobs): title, department, locations, workplace type, employment type, posted pay ranges, posted date, full description and job link. Keyword, location, department, workplace and date filters. No login. | https://apify.com/joesimo/rippling-jobs |
-| [Eightfold Jobs Scraper](https://apify.com/joesimo/eightfold-jobs) | Jobs from any Eightfold AI career site (Microsoft, Qualcomm, Vodafone) | $0.001 per job |
+| [Eightfold Jobs Scraper](eightfold-jobs/) | Jobs from any Eightfold AI career site (Microsoft, Qualcomm, Vodafone): title, locations, department, posted date, description and job link. No login. | https://apify.com/joesimo/eightfold-jobs |
 | [BambooHR Jobs Scraper: Any BambooHR Careers Site](bamboohr-jobs/) | Jobs from any BambooHR careers site (company.bamboohr.com/careers): title, department, city, state, country, employment status, workplace type, compensation, posted date, full description and job link. Keyword, location and date filters. No login. | https://apify.com/joesimo/bamboohr-jobs |
+| [WHOIS Lookup: Bulk Domain RDAP Data](whois-lookup/) | Bulk WHOIS over official RDAP: registrar, creation and expiry dates, days until expiry, domain age, EPP status codes, nameservers and DNSSEC for any list of domains, URLs or emails. No personal contact data. No API key. | https://apify.com/joesimo/whois-lookup |
+| [Taleo Jobs Scraper: Any Oracle Taleo Career Section](taleo-jobs/) | Jobs from any Oracle Taleo career section (company.taleo.net/careersection): title, job number, locations, posted date, job field, schedule, full description and job link. Keyword, location, job field and date filters. No login. | https://apify.com/joesimo/taleo-jobs |
 
 Website Screenshot aside, they use plain HTTP and public data sources: no browser, no login. Website Screenshot uses a headless Chrome browser and captures only what an anonymous visitor sees, with no login.
 
