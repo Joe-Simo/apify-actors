@@ -4,9 +4,9 @@ Public business contact details for a list of company websites: emails ranked wi
 
 Run it on Apify: https://apify.com/joesimo/contact-details-finder
 
-## Example input and real output
+## Illustrative example
 
-Copy this input into the **JSON** input tab on the Store page. It is also what runs when you call the API with an empty input:
+The three websites below are for illustration only. They are not default values. Before you run, check and limit the websites you intend to submit, the add-ons and the current price.
 
 ```json
 {
@@ -14,7 +14,7 @@ Copy this input into the **JSON** input tab on the Store page. It is also what r
 }
 ```
 
-This run took 3.3 seconds in the Apify cloud on Nov 1, 2026 and found contacts on all 3 sites. See the price example under [Pricing](#pricing). One of the 3 rows, unchanged except for the 14 per-platform social lists and timing fields being cut:
+A past test run on Nov 1, 2026 found contacts on all 3 sites. Results and run time can differ. See the price example under [Pricing](#pricing). One of the 3 rows, unchanged except for the 14 per-platform social lists and timing fields being cut:
 
 ```json
 {
@@ -48,28 +48,21 @@ This run took 3.3 seconds in the Apify cloud on Nov 1, 2026 and found contacts o
 
 **Price: $0.003 per website with contacts found, plus a run-start charge and an optional Company profile charge.** See [Pricing](#pricing).
 
-## Call it from code
-
-```bash
-curl -X POST "https://api.apify.com/v2/acts/joesimo~contact-details-finder/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
-  -H "Content-Type: application/json" -d '{}'
-```
-
-An empty input `{}` runs the demo shown above. Replace it with your own input. Full field list: https://apify.com/joesimo/contact-details-finder/input-schema
+Full field list: https://apify.com/joesimo/contact-details-finder/input-schema
 
 ## Pricing
 
 | Event | Price | When it is charged |
 | --- | --- | --- |
 | Website with contacts | $0.003 per website ($3 per 1,000) | The website loads and at least one contact is found |
-| Company profile (optional) | $0.002 per website, from December 2 | The option is on and structured data gives a usable business profile |
+| Company profile (optional) | $0.002 per website | The option is on and structured data gives a usable business profile |
 | Run start | $0.00005 per GB of memory, minimum 1 GB | Every run |
 
 Failed, invalid and empty websites are not charged the Website with contacts event, but the run-start charge still applies. The two website events are independent, so one website can incur both, each at most once.
 
 Company profile is off by default. A prefilled form may differ, so check the choice before you run.
 
-Example at the default 512 MB memory, with 3 websites that have contacts:
+Illustrative cost at the default 512 MB memory, assuming one run and 3 websites that all have contacts:
 
 | Charge | Company profile off | Company profile on, usable for all 3 |
 | --- | --- | --- |
@@ -78,7 +71,7 @@ Example at the default 512 MB memory, with 3 websites that have contacts:
 | Run start | $0.00005 | $0.00005 |
 | **Total** | **$0.00905** | **$0.01505** |
 
-Set a maximum cost per run in Apify to cap spending. Confirm current prices on the [Store page](https://apify.com/joesimo/contact-details-finder) before you run.
+Set a maximum cost per run in Apify to cap spending. Before you run, check and limit the websites you intend to submit, the add-ons and the current price on the [Store page](https://apify.com/joesimo/contact-details-finder).
 
 ## Store page
 
