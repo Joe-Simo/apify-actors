@@ -14,7 +14,7 @@ Copy this input into the **JSON** input tab on the Store page. It is also what r
 }
 ```
 
-This run took 3.3 seconds in the Apify cloud on Nov 1, 2026 and found contacts on all 3 sites, so it costs 3 x $0.003 = $0.009. One of the 3 rows, unchanged except for the 14 per-platform social lists and timing fields being cut:
+This run took 3.3 seconds in the Apify cloud on Nov 1, 2026 and found contacts on all 3 sites. See the price example under [Pricing](#pricing). One of the 3 rows, unchanged except for the 14 per-platform social lists and timing fields being cut:
 
 ```json
 {
@@ -46,7 +46,7 @@ This run took 3.3 seconds in the Apify cloud on Nov 1, 2026 and found contacts o
 }
 ```
 
-**Price: $0.003 per website with contacts found ($3 per 1,000), plus a $0.00005 run start fee.** Websites with nothing found, blocked or dead sites, and extra pages are free.
+**Price: $0.003 per website with contacts found, plus a run-start charge and an optional Company profile charge.** See [Pricing](#pricing).
 
 ## Call it from code
 
@@ -59,7 +59,26 @@ An empty input `{}` runs the demo shown above. Replace it with your own input. F
 
 ## Pricing
 
-$0.003 per website where contacts were found ($3 per 1,000). Sites with no contacts and failed sites are free. Plus the Apify run start fee of $0.00005. Set a maximum cost per run in Apify to cap spending.
+| Event | Price | When it is charged |
+| --- | --- | --- |
+| Website with contacts | $0.003 per website ($3 per 1,000) | The website loads and at least one contact is found |
+| Company profile (optional) | $0.002 per website, from December 2 | The option is on and structured data gives a usable business profile |
+| Run start | $0.00005 per GB of memory, minimum 1 GB | Every run |
+
+Failed, invalid and empty websites are not charged the Website with contacts event, but the run-start charge still applies. The two website events are independent, so one website can incur both, each at most once.
+
+Company profile is off by default. A prefilled form may differ, so check the choice before you run.
+
+Example at the default 512 MB memory, with 3 websites that have contacts:
+
+| Charge | Company profile off | Company profile on, usable for all 3 |
+| --- | --- | --- |
+| Website with contacts, 3 x $0.003 | $0.00900 | $0.00900 |
+| Company profile, 3 x $0.002 | $0.00000 | $0.00600 |
+| Run start | $0.00005 | $0.00005 |
+| **Total** | **$0.00905** | **$0.01505** |
+
+Set a maximum cost per run in Apify to cap spending. Confirm current prices on the [Store page](https://apify.com/joesimo/contact-details-finder) before you run.
 
 ## Store page
 
