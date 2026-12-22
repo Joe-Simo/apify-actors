@@ -1,6 +1,6 @@
 # Apify Actors by joesimo
 
-Guides for selected data Actors on the Apify Store, with example inputs and real outputs. Each folder has what the Actor does, a copy-paste input, a real output row from a test run, and the Store link. Every Actor runs a small demo when called with an empty input `{}`. Pricing is pay per event on Apify and may include a run-start charge. Check the Store page for current prices.
+Guides for selected data Actors on the Apify Store, with example inputs and real outputs. Each folder has what the Actor does, a copy-paste input, a real output row from a test run, and the Store link. Pricing is pay per event on Apify and may include a run-start charge. Before you run, review the exact inputs, any add-ons and fees, and the current price on the Store page.
 
 ## Featured
 

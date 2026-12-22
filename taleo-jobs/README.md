@@ -6,10 +6,9 @@
 - **Both Taleo layouts:** the newer faceted job search (read through the same JSON the page loads, 25 jobs per request) and the older basic search list.
 - **Small and fast:** plain HTTP, no browser, 256 MB. 201 jobs from 3 sections with descriptions took 51 seconds in the Apify cloud on Nov 13, 2026.
 
-## Quick start
+## Illustrative example
 
-1. Click **Try for free**, keep the two prefilled Taleo URLs (HDR and Hyatt) or paste your own, and press **Start**.
-2. Or call the API with an empty input `{}`. It runs this demo (20 HDR jobs):
+This input is for illustration only and is not a default. Before you run, review the exact inputs, any add-ons and fees, and the current price on the Store page. The Store page may list other charges, such as a run-start charge.
 
 ```json
 {
@@ -18,7 +17,7 @@
 }
 ```
 
-The demo took 5 seconds in the Apify cloud on Nov 13, 2026 and saved 20 jobs with descriptions, so it costs 20 x $0.001 = $0.02. One row from HDR (only the two description fields are shortened here):
+A past test run on Nov 13, 2026 saved 20 jobs with descriptions, which is 20 x $0.001 = $0.02 in job charges. One row from HDR (only the two description fields are shortened here):
 
 ```json
 {
@@ -82,6 +81,8 @@ A `keyword=` in the URL is kept. A job URL (`.../jobdetail.ftl?job=196489`) retu
 
 ## Pricing
 
+Before you run, review the exact inputs, any add-ons and fees, and the current price on the Store page. The Store page may list other charges, such as a run-start charge.
+
 | Event | Price | When |
 |---|---|---|
 | Job | $0.001 ($1.00 per 1,000) | One job saved, with the description (default) or without it |
@@ -132,7 +133,7 @@ On Nov 13, 2026 this saved 15 jobs in 5 seconds for $0.015.
 | `jobCategories` | Job field names from the section's own filter. |
 | `postedWithinDays` | Only jobs posted in the last N days (0 = any date). |
 | `includeDetails` | Full description, pay range from text and every labeled job field (default on). |
-| `maxJobsPerSite` | Jobs per section (default 100; the empty input demo uses 20). |
+| `maxJobsPerSite` | Jobs per section (default 100). |
 | `maxItems` | Stop after this many jobs in total (0 = no limit). |
 | `maxConcurrency` | Requests in flight (default 4, with a short gap between requests). |
 | `proxyConfiguration` | Optional Apify Proxy. Off by default and not needed in our tests. |

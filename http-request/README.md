@@ -5,7 +5,7 @@ Send GET, POST, PUT, PATCH, DELETE, HEAD or OPTIONS requests to any public API i
 - Store page: https://apify.com/joesimo/http-request
 - Example input: [example-input.json](example-input.json)
 - Example output (real rows from a test run): [example-output.json](example-output.json)
-- Pricing: $2.00 per 1,000 requests that get a response. Failed and invalid requests are free.
+- Pricing: $2.00 per 1,000 requests that get a response. Failed and invalid requests are not charged the request fee.
 - Safety: private, local and cloud metadata addresses are refused on every connection and redirect. Secret headers are never written to the output.
 
-Run it with an empty input `{}` for a demo against jsonplaceholder.typicode.com.
+Before you run, review the exact inputs, any add-ons and fees, and the current price on the Store page. The Store page may list other charges, such as a run-start charge.

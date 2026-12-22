@@ -4,9 +4,9 @@ Get every image from any web page or whole website as a clean table: absolute im
 
 Fast plain HTTP, no browser, no login, no proxy. Pay only for images saved.
 
-## Quick start
+## Illustrative example
 
-Input:
+This input is for illustration only and is not a default.
 
 ```json
 {
@@ -37,7 +37,7 @@ One output row (real result):
 }
 ```
 
-Run it with an empty input to try 3 demo pages.
+Before you run, review the exact inputs, any add-ons and fees, and the current price on the Store page. The Store page may list other charges, such as a run-start charge.
 
 ## What you can use it for
 
@@ -86,7 +86,7 @@ Pay per event:
 
 Free rows: failed, blocked, not HTML, no images and invalid inputs. The run stops cleanly at your max cost per run.
 
-Examples: a 3-page demo with about 80 images costs about $0.016. A 200-page site crawl with 2,000 unique images costs about $0.40, or $1.00 with checks.
+Examples of image charges: 3 pages with about 80 images is about $0.016 without checks. A 200-page site crawl with 2,000 unique images costs about $0.40, or $1.00 with checks.
 
 ## Integrations and API
 
