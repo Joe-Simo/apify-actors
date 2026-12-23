@@ -1,9 +1,9 @@
-# Taleo Jobs Scraper: jobs from any Oracle Taleo career section
+# Taleo Jobs Scraper: jobs from Oracle Taleo career sections
 
-**Paste a company's Taleo career section URL, get every open job** as clean rows: title, job number, locations, posted date, job field, schedule, employee status, the full description and the job link. Thousands of employers (engineering firms, hotel groups, hospitals, universities, banks) run their job search on Oracle Taleo Enterprise, the pages at `company.taleo.net/careersection/...`. This Actor reads any of them the same way. Filter by keywords, location, job field and days since posting. No login.
+**Paste a company's Taleo career section URL and get its open jobs** as clean rows: title, job number, locations, posted date, job field, schedule, employee status, the full description and the job link. Thousands of employers (engineering firms, hotel groups, hospitals, universities, banks) run their job search on Oracle Taleo Enterprise, the pages at `company.taleo.net/careersection/...`. This Actor reads public sections that use one of the two layouts below. `maxJobsPerSite` limits each section (100 jobs by default, 10 in the prefilled form). Filter by keywords, location, job field and days since posting. No login.
 
-- **$0.001 per job row with status `ok` ($1.00 per 1,000), description included.** This is the job charge only. See [Pricing](#pricing).
-- **Both Taleo layouts:** the newer faceted job search (read through the same JSON the page loads, 25 jobs per request) and the older basic search list.
+- **$0.001 per job row with status `ok` ($1.00 per 1,000), with or without a description.** This is the job charge only. See [Pricing](#pricing).
+- **Both Taleo layouts:** the newer faceted job search (read through the same JSON the page loads, 25 jobs per request) and the older basic search list (first list page only).
 - **Small and fast:** plain HTTP, no browser, 256 MB. 201 jobs from 3 sections with descriptions took 51 seconds in the Apify cloud on Nov 13, 2026.
 
 ## Illustrative example
@@ -85,9 +85,11 @@ Before you run, review the exact inputs, any add-ons and fees, and the current p
 
 | Event | Price | When |
 |---|---|---|
-| Job | $0.001 ($1.00 per 1,000) | One job row saved with status `ok`, with the description (default) or without it |
+| Job | $0.001 ($1.00 per 1,000) | One job row saved with status `ok`, with or without a description |
 
 Examples of job charges: 300 job rows x $0.001 = $0.30. A daily feed of 20 companies at 50 new jobs each is 1,000 job rows, or $1.00 a day. These examples cover the job event only, not any other fees.
+
+If a job page cannot be loaded, the job is still saved with its search details and charged. It has no description, and `detailsError` gives the reason. Each run charges for every job it saves, including jobs an earlier run saved.
 
 A run can also save status rows such as `no_jobs`, `failed`, `invalid_url` or `blocked_by_robots`. Check the current Pricing on the [Store page](https://apify.com/joesimo/taleo-jobs) for how they and any other fees are handled. The run stops cleanly at the maximum cost per run you set.
 
@@ -96,7 +98,7 @@ A run can also save status rows such as `no_jobs`, `failed`, `invalid_url` or `b
 - **Job boards and aggregators:** a steady feed from employers that hire through Taleo.
 - **Recruiting and sales intelligence:** see which teams a company is hiring for, where, and how fast.
 - **Salary research:** pay ranges found in the description text (many US and Canadian postings state one) as numbers.
-- **Job alerts:** schedule a daily run with `postedWithinDays: 1` and get only new jobs.
+- **Job alerts:** schedule a daily run with `postedWithinDays` and compare `jobNumber` with your earlier results to find new jobs. On newer sections `1` means posted today, so a daily run can miss jobs posted after it.
 
 ## Example inputs
 
@@ -132,7 +134,7 @@ On Nov 13, 2026 this saved 15 jobs in 5 seconds, which is 15 x $0.001 = $0.015 i
 | `careerSectionUrls` | Taleo career section URLs (job search, advanced search or job detail pages). |
 | `searchText` | Keywords searched on every section. Overrides the `keyword=` in a pasted URL. |
 | `locations` | Countries, states or cities, matched to each section's own location filter by name (`USA`, `UK`, US state names and codes such as `TX` work). Values the filter does not list are checked as text on each job's locations. |
-| `jobCategories` | Job field names from the section's own filter. |
+| `jobCategories` | Job field names from the section's own filter. This Actor cannot apply it on older basic search sections: the setting is ignored there, and jobs from every field are saved and charged. For those, use `searchText` to match words in the job title. |
 | `postedWithinDays` | Only jobs posted in the last N days (0 = any date). |
 | `includeDetails` | Full description, pay range from text and every labeled job field (default on). |
 | `maxJobsPerSite` | Jobs per section (default 100). |
@@ -150,7 +152,7 @@ One dataset row per job, plus one status row for each section with no matching j
 - `jobField`, `organization`, `schedule`, `employeeStatus`, `jobType`, `jobLevel`, `shift`, `travel`.
 - `salary` (text, min, max, currency, period) when the description states a pay range.
 - `detailFields`: every labeled field on the job page as the employer named it. Recruiter, contact and hiring manager fields are left out.
-- `description`, `descriptionHtml`, `extraColumns`, `input`, `company`, `careerSection`, `careerSectionUrl`, `status`, `error`, `scrapedAt`.
+- `description`, `descriptionHtml`, `extraColumns`, `input`, `company`, `careerSection`, `careerSectionUrl`, `status`, `error`, `detailsError`, `scrapedAt`.
 
 The `OUTPUT` record of each run has a summary: jobs saved, jobs on each section, layout, filters matched, requests and retries.
 
@@ -167,13 +169,13 @@ The response is the list of jobs. The Actor also works from Make, Zapier and n8n
 ## FAQ
 
 **Which companies are supported?**
-Any company whose job search runs on Oracle Taleo Enterprise (the address contains `/careersection/`). Taleo Business Edition sites (`*.tbe.taleo.net`) are a different product and get an `invalid_url` row.
+Companies whose public job search runs on Oracle Taleo Enterprise (the address contains `/careersection/`) and uses one of the two layouts above. A section that the site's robots.txt disallows is skipped with a `blocked_by_robots` row. Taleo Business Edition sites (`*.tbe.taleo.net`) are a different product and get an `invalid_url` row.
 
 **What happens when a section fails?**
-A wrong URL, a host that does not exist, a section with no matching jobs or a section that stops answering gives one status row with the reason. The $0.001 job charge is for job rows with status `ok`. Check the current Pricing on the Store page for any other fees.
+A wrong URL, a host that does not exist, a section with no matching jobs or a section that stops answering gives one status row with the reason. Jobs saved before a section stopped stay in the dataset and are charged. The $0.001 job charge is for job rows with status `ok`. Check the current Pricing on the Store page for any other fees.
 
 **How many jobs can I get from one section?**
-Up to 20,000 per section in one run with `maxJobsPerSite` on the faceted layout. HDR listed about 2,290 open jobs on Nov 13, 2026.
+`maxJobsPerSite` accepts up to 20,000 on the faceted layout. The default is 100. HDR listed about 2,290 open jobs on Nov 13, 2026.
 
 **Does it need a proxy?**
 Not in our tests (0 retries in 214 requests on Nov 13, 2026). The Actor backs off when a host answers HTTP 429 or 5xx.
@@ -195,4 +197,4 @@ Taleo career sections are public job boards that employers publish so people can
 
 Missing a field or a filter? Open an issue on the Actor's Issues tab. Contact: joesimo@mail.grokbot.com
 
-Docs and examples for all our Actors: [github.com/Joe-Simo/apify-actors](https://github.com/Joe-Simo/apify-actors/tree/main/taleo-jobs). Not affiliated with Oracle Corporation. Store page: https://apify.com/joesimo/taleo-jobs
+Docs and examples for selected Actors: [github.com/Joe-Simo/apify-actors](https://github.com/Joe-Simo/apify-actors/tree/main/taleo-jobs). Not affiliated with Oracle Corporation. Store page: https://apify.com/joesimo/taleo-jobs
