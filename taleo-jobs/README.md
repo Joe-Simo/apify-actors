@@ -2,7 +2,7 @@
 
 **Paste a company's Taleo career section URL, get every open job** as clean rows: title, job number, locations, posted date, job field, schedule, employee status, the full description and the job link. Thousands of employers (engineering firms, hotel groups, hospitals, universities, banks) run their job search on Oracle Taleo Enterprise, the pages at `company.taleo.net/careersection/...`. This Actor reads any of them the same way. Filter by keywords, location, job field and days since posting. No login.
 
-- **$1.00 per 1,000 jobs, description included.** Sections with no matching jobs, bad URLs and errors are free status rows.
+- **$0.001 per job row with status `ok` ($1.00 per 1,000), description included.** This is the job charge only. See [Pricing](#pricing).
 - **Both Taleo layouts:** the newer faceted job search (read through the same JSON the page loads, 25 jobs per request) and the older basic search list.
 - **Small and fast:** plain HTTP, no browser, 256 MB. 201 jobs from 3 sections with descriptions took 51 seconds in the Apify cloud on Nov 13, 2026.
 
@@ -85,9 +85,11 @@ Before you run, review the exact inputs, any add-ons and fees, and the current p
 
 | Event | Price | When |
 |---|---|---|
-| Job | $0.001 ($1.00 per 1,000) | One job saved, with the description (default) or without it |
+| Job | $0.001 ($1.00 per 1,000) | One job row saved with status `ok`, with the description (default) or without it |
 
-Cost examples: 300 open jobs of one company cost $0.30. A daily feed of 20 companies at 50 new jobs each is 1,000 jobs, $1.00 a day. Apify platform usage is included. Rows with status `no_jobs`, `failed`, `invalid_url` or `blocked_by_robots` are free. The run stops cleanly at the maximum cost per run you set.
+Examples of job charges: 300 job rows x $0.001 = $0.30. A daily feed of 20 companies at 50 new jobs each is 1,000 job rows, or $1.00 a day. These examples cover the job event only, not any other fees.
+
+A run can also save status rows such as `no_jobs`, `failed`, `invalid_url` or `blocked_by_robots`. Check the current Pricing on the [Store page](https://apify.com/joesimo/taleo-jobs) for how they and any other fees are handled. The run stops cleanly at the maximum cost per run you set.
 
 ## Use cases
 
@@ -111,9 +113,9 @@ Cost examples: 300 open jobs of one company cost $0.30. A daily feed of 20 compa
 }
 ```
 
-On Nov 13, 2026 this saved 15 jobs in 5 seconds for $0.015.
+On Nov 13, 2026 this saved 15 jobs in 5 seconds, which is 15 x $0.001 = $0.015 in job charges.
 
-**2. A cheap list of every open job (no descriptions, same price, faster).**
+**2. A list of every open job (no descriptions, same job charge, faster).**
 
 ```json
 {
@@ -140,7 +142,7 @@ On Nov 13, 2026 this saved 15 jobs in 5 seconds for $0.015.
 
 ## Output
 
-One dataset row per job, plus one free row for each section with no matching jobs or an error. The **Jobs** view in the Console shows title, location, posted date, job field, schedule and link. Fields:
+One dataset row per job, plus one status row for each section with no matching jobs or an error. The **Jobs** view in the Console shows title, location, posted date, job field, schedule and link. Fields:
 
 - `jobNumber`, `jobId`, `title`, `url`, `applyUrl`.
 - `location`, `locations`, `workLocation`.
@@ -165,10 +167,10 @@ The response is the list of jobs. The Actor also works from Make, Zapier and n8n
 ## FAQ
 
 **Which companies are supported?**
-Any company whose job search runs on Oracle Taleo Enterprise (the address contains `/careersection/`). Taleo Business Edition sites (`*.tbe.taleo.net`) are a different product and get a free `invalid_url` row.
+Any company whose job search runs on Oracle Taleo Enterprise (the address contains `/careersection/`). Taleo Business Edition sites (`*.tbe.taleo.net`) are a different product and get an `invalid_url` row.
 
-**Do I pay for sections that fail?**
-No. A wrong URL, a host that does not exist, a section with no matching jobs or a section that stops answering gives one free status row with the reason.
+**What happens when a section fails?**
+A wrong URL, a host that does not exist, a section with no matching jobs or a section that stops answering gives one status row with the reason. The $0.001 job charge is for job rows with status `ok`. Check the current Pricing on the Store page for any other fees.
 
 **How many jobs can I get from one section?**
 Up to 20,000 per section in one run with `maxJobsPerSite` on the faceted layout. HDR listed about 2,290 open jobs on Nov 13, 2026.

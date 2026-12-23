@@ -2,7 +2,7 @@
 
 Get every image from any web page or whole website as a clean table: absolute image URL, the page it was found on, where it was found (img tag, srcset, picture source, Open Graph, Twitter card, CSS background, schema.org JSON-LD, icons), alt text, file name and size attributes. Turn on **Check each image** to also get HTTP status, content type, file size in bytes and real width x height in pixels, and to find broken images.
 
-Fast plain HTTP, no browser, no login, no proxy. Pay only for images saved.
+Fast plain HTTP, no browser, no login, no proxy. Priced per image saved, plus an optional charge per image checked. See [Pricing](#pricing).
 
 ## Illustrative example
 
@@ -63,7 +63,7 @@ Before you run, review the exact inputs, any add-ons and fees, and the current p
 | sameSite | True when the image is on the same site as the page |
 | checkStatusCode, contentType, fileSizeBytes, width, height, format, checkError | Only with Check each image on |
 
-Pages that fail, are blocked by robots.txt, are not HTML or have no images get one free row with `type: "page"` and a `status` (failed, not_found, robots_blocked, not_html, no_images, invalid_input). The run summary (pages, images, missing alt, broken images, stop reason) is saved as OUTPUT in the key-value store.
+Pages that fail, are blocked by robots.txt, are not HTML or have no images get one row with `type: "page"` and a `status` (failed, not_found, robots_blocked, not_html, no_images, invalid_input). The run summary (pages, images, missing alt, broken images, stop reason) is saved as OUTPUT in the key-value store.
 
 ## Input options
 
@@ -73,7 +73,7 @@ Pages that fail, are blocked by robots.txt, are not HTML or have no images get o
 - **dedupeAcrossPages** (default on): a logo on every page is saved once per run.
 - **excludeImagePatterns:** skip tracking pixels, spacers and so on.
 - **onlyMissingAlt:** alt text audit mode.
-- **checkImages, minWidth, minHeight:** read the first 128 KB of each image for size and pixels; skip small images (skipped images are not charged).
+- **checkImages, minWidth, minHeight:** read the first 128 KB of each image for size and pixels; skip small images.
 - **maxImagesPerPage, maxImages:** limits.
 - **respectRobotsTxt** (default on), **concurrency**, **checkConcurrency**, **timeoutSecs**.
 
@@ -82,11 +82,18 @@ Pages that fail, are blocked by robots.txt, are not HTML or have no images get o
 Pay per event:
 
 - **Image:** $0.0002 per image saved ($0.20 per 1,000 images).
-- **Image check:** $0.0003 extra per image when Check each image is on ($0.50 per 1,000 checked images in total).
+- **Image check (optional):** $0.0003 per image checked when Check each image is on ($0.30 per 1,000 images), in addition to the image charge.
 
-Free rows: failed, blocked, not HTML, no images and invalid inputs. The run stops cleanly at your max cost per run.
+The run stops cleanly at your max cost per run.
 
-Examples of image charges: 3 pages with about 80 images is about $0.016 without checks. A 200-page site crawl with 2,000 unique images costs about $0.40, or $1.00 with checks.
+Examples of image and check charges:
+
+| Images saved | Check off | Check on, every saved image checked |
+|---|---|---|
+| 80 | 80 x $0.0002 = $0.016 | $0.016 + 80 x $0.0003 = $0.040 |
+| 2,000 | 2,000 x $0.0002 = $0.40 | $0.40 + 2,000 x $0.0003 = $1.00 |
+
+The check charge counts images checked, which can differ from images saved. These examples cover the two image events only. Check the current Pricing on the [Store page](https://apify.com/joesimo/website-image-extractor) for page status rows and any other fees before you run.
 
 ## Integrations and API
 
