@@ -6,7 +6,9 @@ Run it on Apify: https://apify.com/joesimo/contact-details-finder
 
 ## Illustrative example
 
-The three websites below are for illustration only. They are not default values. Before you run, check and limit the websites you intend to submit, the add-ons and the current price.
+**An empty run is not free.** If you start a run without websites, pasted text or a dataset, for example with an empty API input `{}`, the Actor scans the three demo websites below at the normal price. If all three have contacts, that costs $0.00905 at 1 GB of memory or less: 3 x $0.003 plus the $0.00005 start fee. Company profile is off unless you turn it on.
+
+The form in Apify Console works differently. It is prefilled with 20 example websites, with Company profile off. Replace them with your own list before you press **Start**, or you pay for the examples. To cap spending, limit your list and set a maximum cost per run.
 
 ```json
 {
@@ -60,7 +62,7 @@ Full field list: https://apify.com/joesimo/contact-details-finder/input-schema
 
 Failed, invalid and empty websites are not charged the Website with contacts event, but the run-start charge still applies. The two website events are independent, so one website can incur both, each at most once.
 
-Company profile is off by default. A prefilled form may differ, so check the choice before you run.
+Company profile is off by default and off in the prefilled Console form. Check the choice before you run.
 
 Illustrative cost at the default 512 MB memory, assuming one run and 3 websites that all have contacts:
 
